@@ -1,0 +1,199 @@
+{
+  "doctors": [
+    {
+      "doctor_id": "DOC-01",
+      "name": "Ахметова Алия Сериковна",
+      "specialization": "Терапевт",
+      "working_days": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "doctor_id": "DOC-02",
+      "name": "Ким Дмитрий Викторович",
+      "specialization": "Терапевт",
+      "working_days": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "doctor_id": "DOC-03",
+      "name": "Нурланов Ержан Болатович",
+      "specialization": "Терапевт",
+      "working_days": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "doctor_id": "DOC-04",
+      "name": "Сагындыкова Мадина Олжасовна",
+      "specialization": "Ортодонт",
+      "working_days": [
+        1,
+        4
+      ]
+    },
+    {
+      "doctor_id": "DOC-05",
+      "name": "Попов Алексей Игоревич",
+      "specialization": "Имплантолог",
+      "working_days": [
+        2,
+        4
+      ]
+    },
+    {
+      "doctor_id": "DOC-06",
+      "name": "Жумабаев Тимур Арманбекович",
+      "specialization": "Имплантолог",
+      "working_days": [
+        0,
+        3
+      ]
+    }
+  ],
+  "services": [
+    {
+      "service_id": "SRV-01",
+      "name": "Первичная консультация и осмотр",
+      "specialization": "Терапевт",
+      "price": 5000,
+      "currency": "KZT",
+      "price_type": "fixed",
+      "duration_minutes": 30,
+      "description": "Базовый осмотр, составление плана лечения",
+      "price_note": "Стоимость первичной консультации фиксированная."
+    },
+    {
+      "service_id": "SRV-02",
+      "name": "Первичная консультация ортодонта",
+      "specialization": "Ортодонт",
+      "price": 7000,
+      "currency": "KZT",
+      "price_type": "fixed",
+      "duration_minutes": 40,
+      "description": "Осмотр прикуса, рекомендации по брекетам и элайнерам",
+      "price_note": "Стоимость первичной консультации ортодонта фиксированная."
+    },
+    {
+      "service_id": "SRV-03",
+      "name": "Первичная консультация имплантолога",
+      "specialization": "Имплантолог",
+      "price": 10000,
+      "currency": "KZT",
+      "price_type": "fixed",
+      "duration_minutes": 45,
+      "description": "Оценка костной ткани и планирование имплантации",
+      "price_note": "Рентген-снимок оплачивается отдельно при необходимости."
+    },
+    {
+      "service_id": "SRV-04",
+      "name": "Профессиональная гигиена полости рта",
+      "specialization": "Терапевт",
+      "price": 25000,
+      "currency": "KZT",
+      "price_type": "fixed",
+      "duration_minutes": 60,
+      "description": "Комплексная чистка: ультразвук и AirFlow",
+      "price_note": "Стоимость комплексной гигиены фиксированная."
+    },
+    {
+      "service_id": "SRV-05",
+      "name": "Лечение кариеса (средний)",
+      "specialization": "Терапевт",
+      "price": 30000,
+      "currency": "KZT",
+      "price_type": "from",
+      "duration_minutes": 60,
+      "description": "Лечение среднего кариеса с постановкой пломбы",
+      "price_note": "Указана минимальная стоимость. Итоговая цена зависит от глубины поражения зуба и определяется врачом на осмотре."
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "SLOT-DOC01-20261120-1000",
+      "doctor_id": "DOC-01",
+      "date": "2026-11-20",
+      "start_time": "10:00",
+      "status": "available"
+    },
+    {
+      "slot_id": "SLOT-DOC01-20261120-1200",
+      "doctor_id": "DOC-01",
+      "date": "2026-11-20",
+      "start_time": "12:00",
+      "status": "booked"
+    },
+    {
+      "slot_id": "SLOT-DOC01-20261120-1430",
+      "doctor_id": "DOC-01",
+      "date": "2026-11-20",
+      "start_time": "14:30",
+      "status": "available"
+    },
+    {
+      "slot_id": "SLOT-DOC01-20261120-1700",
+      "doctor_id": "DOC-01",
+      "date": "2026-11-20",
+      "start_time": "17:00",
+      "status": "available"
+    },
+    {
+      "slot_id": "SLOT-DOC03-20261120-1100",
+      "doctor_id": "DOC-03",
+      "date": "2026-11-20",
+      "start_time": "11:00",
+      "status": "available"
+    },
+    {
+      "slot_id": "SLOT-DOC03-20261120-1600",
+      "doctor_id": "DOC-03",
+      "date": "2026-11-20",
+      "start_time": "16:00",
+      "status": "available"
+    },
+    {
+      "slot_id": "SLOT-DOC04-20261120-1500",
+      "doctor_id": "DOC-04",
+      "date": "2026-11-20",
+      "start_time": "15:00",
+      "status": "available"
+    },
+    {
+      "slot_id": "SLOT-DOC06-20261123-1100",
+      "doctor_id": "DOC-06",
+      "date": "2026-11-23",
+      "start_time": "11:00",
+      "status": "available"
+    },
+    {
+      "slot_id": "SLOT-DOC06-20261123-1530",
+      "doctor_id": "DOC-06",
+      "date": "2026-11-23",
+      "start_time": "15:30",
+      "status": "available"
+    },
+    {
+      "slot_id": "SLOT-DOC06-20261126-1000",
+      "doctor_id": "DOC-06",
+      "date": "2026-11-26",
+      "start_time": "10:00",
+      "status": "available"
+    },
+    {
+      "slot_id": "SLOT-DOC06-20261126-1400",
+      "doctor_id": "DOC-06",
+      "date": "2026-11-26",
+      "start_time": "14:00",
+      "status": "available"
+    }
+  ]
+}
