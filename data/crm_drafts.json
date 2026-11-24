@@ -1,0 +1,14 @@
+[
+  {
+    "draft_id": "DRF-EF0D85DD",
+    "patient_name": "Аскар",
+    "patient_phone": "+77010000000",
+    "service_id": "SRV-03",
+    "doctor_id": "DOC-06",
+    "slot_id": "SLOT-DOC06-20261123-1100",
+    "requested_date": "2026-11-23",
+    "requested_time": "11:00",
+    "status": "CONFIRMED_BY_ADMIN",
+    "created_at": "2026-11-25T00:59:38+05:00"
+  }
+]
