@@ -91,7 +91,7 @@ def test_3_3_past_date_not_allowed(mock_now):
 
 
 def test_3_4_get_slot_by_id_available(mock_now):
-    res = get_slot_by_id("SLOT-DOC06-20261123-1100", current_time=mock_now)
+    res = get_slot_by_id("SLOT-DOC06-20261123-1100", "SRV-03", current_time=mock_now)
     assert res["status"] == "success"
     assert res["data"]["is_available"] is True
     assert "+05:00" in res["data"]["checked_at"]
@@ -99,7 +99,7 @@ def test_3_4_get_slot_by_id_available(mock_now):
 
 
 def test_3_5_get_slot_by_id_not_found(mock_now):
-    res = get_slot_by_id("SLOT-UNKNOWN-999", current_time=mock_now)
+    res = get_slot_by_id("SLOT-UNKNOWN-999", "SRV-01", current_time=mock_now)
     assert res["status"] == "not_found"
     assert res["error"]["code"] == "SLOT_NOT_FOUND"
 
@@ -111,7 +111,7 @@ def test_3_6_service_specialization_mismatch(mock_now):
 
 
 def test_3_7_get_slot_by_id_booked(mock_now):
-    res = get_slot_by_id("SLOT-DOC01-20261120-1200", current_time=mock_now)
+    res = get_slot_by_id("SLOT-DOC01-20261120-1200", "SRV-01", current_time=mock_now)
     assert res["status"] == "success"
     assert res["data"]["is_available"] is False
 
@@ -138,3 +138,9 @@ def test_3_9_available_slots_filters_past_time_today():
     times = [s["start_time"] for s in res["data"]["slots"]]
     assert "10:00" not in times
     assert "14:30" in times
+
+
+def test_3_10_get_slot_by_id_missing_service_id(mock_now):
+    res = get_slot_by_id("SLOT-DOC01-20261120-1000", "", current_time=mock_now)
+    assert res["status"] == "error"
+    assert res["error"]["code"] == "INVALID_PARAMETER"

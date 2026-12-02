@@ -94,9 +94,9 @@ def get_available_slots(specialization: str, requested_date: str, service_id: st
     found_slots.sort(key=lambda x: (x["start_time"], x["doctor_id"]))
     return {"status": "success", "data": {"requested_date": requested_date, "specialization": specialization, "duration_minutes": duration, "slots": found_slots}, "error": None}
 
-def get_slot_by_id(slot_id: str, service_id: str | None = None, db_path: str = DB_PATH, current_time: datetime | None = None) -> dict:
-    if not isinstance(slot_id, str) or not slot_id.strip():
-        return {"status": "error", "data": None, "error": {"code": "INVALID_PARAMETER", "message": "slot_id must be a non-empty string"}}
+def get_slot_by_id(slot_id: str, service_id: str, db_path: str = DB_PATH, current_time: datetime | None = None) -> dict:
+    if not isinstance(slot_id, str) or not slot_id.strip() or not isinstance(service_id, str) or not service_id.strip():
+        return {"status": "error", "data": None, "error": {"code": "INVALID_PARAMETER", "message": "slot_id and service_id must be non-empty strings"}}
     db = _load_db(db_path)
     if db is None:
         return {"status": "error", "data": None, "error": {"code": "DB_READ_ERROR", "message": "Failed to read database"}}
@@ -106,12 +106,9 @@ def get_slot_by_id(slot_id: str, service_id: str | None = None, db_path: str = D
     doctors = {d["doctor_id"]: d for d in db.get("doctors", [])}
     doc = doctors.get(slot["doctor_id"], {})
     spec = doc.get("specialization", "")
-    if service_id:
-        service = next((s for s in db.get("services", []) if s.get("service_id") == service_id), None)
-        if not service or service.get("specialization") != spec:
-            return {"status": "error", "data": None, "error": {"code": "INVALID_PARAMETER", "message": "Service not found or specialization mismatch"}}
-    else:
-        service = next((s for s in db.get("services", []) if s.get("specialization") == spec), None)
+    service = next((s for s in db.get("services", []) if s.get("service_id") == service_id), None)
+    if not service or service.get("specialization") != spec:
+        return {"status": "error", "data": None, "error": {"code": "INVALID_PARAMETER", "message": "Service not found or specialization mismatch"}}
     duration = service["duration_minutes"] if service else 30
     start_dt = datetime.strptime(f"{slot['date']} {slot['start_time']}", "%Y-%m-%d %H:%M")
     end_dt = start_dt + timedelta(minutes=duration)
