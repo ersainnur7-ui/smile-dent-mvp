@@ -74,7 +74,7 @@ def create_draft_booking(
         return {"status": "already_exists", "data": existing, "error": None}
 
     # 2. Контрольная проверка слота перед записью
-    slot_check = get_slot_by_id(draft_data["slot_id"], db_path=db_path)
+    slot_check = get_slot_by_id(draft_data["slot_id"], service_id=draft_data["service_id"], db_path=db_path)
     if slot_check["status"] != "success" or not slot_check["data"].get("is_available"):
         return {
             "status": "error",

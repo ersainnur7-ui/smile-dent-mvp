@@ -114,3 +114,27 @@ def test_3_7_get_slot_by_id_booked(mock_now):
     res = get_slot_by_id("SLOT-DOC01-20261120-1200", current_time=mock_now)
     assert res["status"] == "success"
     assert res["data"]["is_available"] is False
+
+
+def test_1_5_get_services_missing_price_note(tmp_path):
+    bad_db = tmp_path / "bad_services.json"
+    bad_db.write_text(json.dumps({"services": [{"service_id": "SRV-01", "name": "Осмотр", "specialization": "Терапевт", "price": 5000, "price_note": ""}]}), encoding="utf-8")
+    res = get_services(db_path=str(bad_db))
+    assert res["status"] == "error"
+    assert res["error"]["code"] == "PRICE_NOTE_MISSING"
+
+def test_3_8_get_slot_by_id_with_60min_service(mock_now):
+    res = get_slot_by_id("SLOT-DOC01-20261120-1000", service_id="SRV-04", current_time=mock_now)
+    assert res["status"] == "success"
+    assert res["data"]["start_time"] == "10:00"
+    assert res["data"]["end_time"] == "11:00"
+
+def test_3_9_available_slots_filters_past_time_today():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    same_day_afternoon = datetime(2026, 11, 20, 14, 0, 0, tzinfo=ZoneInfo("Asia/Almaty"))
+    res = get_available_slots("Терапевт", "2026-11-20", "SRV-01", current_time=same_day_afternoon)
+    assert res["status"] == "success"
+    times = [s["start_time"] for s in res["data"]["slots"]]
+    assert "10:00" not in times
+    assert "14:30" in times

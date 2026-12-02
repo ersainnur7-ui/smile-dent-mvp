@@ -71,7 +71,7 @@ class SmileDentOrchestrator:
                 chosen = next(iter(self._offered_slots))
 
             if chosen:
-                sc = get_slot_by_id(chosen["slot_id"], db_path=self.db_path, current_time=self._now())
+                sc = get_slot_by_id(chosen["slot_id"], service_id=self.state["service_id"], db_path=self.db_path, current_time=self._now())
                 if sc["status"] == "success" and sc["data"]["is_available"]:
                     d = sc["data"]
                     self.state.update({
@@ -133,7 +133,7 @@ class SmileDentOrchestrator:
         return None
 
     def _finalize_draft(self) -> str:
-        sc = get_slot_by_id(self.state["slot_id"], db_path=self.db_path, current_time=self._now())
+        sc = get_slot_by_id(self.state["slot_id"], service_id=self.state["service_id"], db_path=self.db_path, current_time=self._now())
         if sc["status"] != "success" or not sc["data"]["is_available"]:
             self.state["slot_id"] = None
             self.state["dialog_stage"] = "CHECKING_AVAILABILITY"
